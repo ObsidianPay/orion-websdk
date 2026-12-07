@@ -101,7 +101,7 @@ let errorWarning = [
     INTERNAL_API_DOWN,
     Warning,
     Static(
-      "LOAD ERROR: Something went wrong! Please try again or contact out dev support https://hyperswitch.io/docs/support",
+      "LOAD ERROR: Something went wrong! Please try again.",
     ),
   ),
 ]

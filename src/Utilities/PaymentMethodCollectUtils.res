@@ -241,10 +241,10 @@ let getPaymentMethodDataFieldMaxLength = (key: paymentMethodDataField): int =>
 
 let getPayoutImageSource = (payoutStatus: payoutStatus): string => {
   switch payoutStatus {
-  | Success => "https://live.hyperswitch.io/payment-link-assets/success.png"
+  | Success => "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 24 24' fill='none' stroke='%2316a34a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m9 12 2 2 4-4'/%3E%3C/svg%3E"
   | Initiated
   | Pending
-  | RequiresFulfillment => "https://live.hyperswitch.io/payment-link-assets/pending.png"
+  | RequiresFulfillment => "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 24 24' fill='none' stroke='%23d97706' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E"
   | Cancelled
   | Failed
   | Ineligible
@@ -253,7 +253,7 @@ let getPayoutImageSource = (payoutStatus: payoutStatus): string => {
   | Reversed
   | RequiresConfirmation
   | RequiresPayoutMethodData
-  | RequiresVendorAccountCreation => "https://live.hyperswitch.io/payment-link-assets/failed.png"
+  | RequiresVendorAccountCreation => "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='m15 9-6 6'/%3E%3Cpath d='m9 9 6 6'/%3E%3C/svg%3E"
   }
 }
 
