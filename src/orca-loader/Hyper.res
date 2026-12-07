@@ -128,10 +128,16 @@ let make = (publishableKey, options: option<JSON.t>, analyticsInfo: option<JSON.
       }
     }->Sentry.sentryLogger
     let isSecure = Window.protocol === "https:"
+    // obsidian: plain http is allowed on local and private development hosts only: localhost,
+    // 127.0.0.1, [::1], and names under the reserved private-use .localhost, .test and .internal
+    // domains (e.g. the dev stack's devbox.obsidian.internal). Exact or suffix matches, so
+    // localhost.example.com no longer passes as local.
+    let hostname = Window.hostname->String.toLowerCase
     let isLocal =
-      ["localhost", "127.0.0.1"]
-      ->Array.find(url => Window.hostname->String.includes(url))
-      ->Option.isSome
+      ["localhost", "127.0.0.1", "[::1]", "::1"]->Array.includes(hostname) ||
+        [".localhost", ".test", ".internal"]
+        ->Array.find(suffix => hostname->String.endsWith(suffix))
+        ->Option.isSome
     if !isSecure && !isLocal {
       manageErrorWarning(HTTP_NOT_ALLOWED, ~dynamicStr=Window.hrefWithoutSearch, ~logger, ())
       Exn.raiseError("Insecure domain: " ++ Window.hrefWithoutSearch)
