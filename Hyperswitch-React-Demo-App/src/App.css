@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css?family=Raleway&display=swap');
 
 :root {
   --light-grey: #F6F9FC;
@@ -9,7 +8,7 @@
 
 body {
   padding: 20px;
-  font-family: 'Raleway';
+  font-family: 'Cairo', sans-serif;
   display: flex;
   justify-content: center;
   font-size: 1.2em;

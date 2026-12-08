@@ -45,16 +45,10 @@ let preloader = () => {
   preloadFile(~type_="script", ~href=`${ApiEndpoint.sdkDomainUrl}/app.js`, ())
   preloadFile(~type_="style", ~href=`${ApiEndpoint.sdkDomainUrl}/app.css`, ())
   preloadFile(~type_="image", ~href=`${ApiEndpoint.sdkDomainUrl}/icons/orca.svg`, ())
-  preloadFile(
-    ~type_="style",
-    ~href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700;800&display=swap",
-    (),
-  )
-  preloadFile(
-    ~type_="style",
-    ~href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Qwitcher+Grypen:wght@400;700&display=swap",
-    (),
-  )
+  // obsidian: fonts come from the SDK's own server (deploy/docker/checkout-sdk), not Google Fonts
+  preloadFile(~type_="style", ~href=`${GlobalVars.sdkUrl}/fonts/ibm-plex-sans.css`, ())
+  preloadFile(~type_="style", ~href=`${GlobalVars.sdkUrl}/fonts/quicksand.css`, ())
+  preloadFile(~type_="style", ~href=`${GlobalVars.sdkUrl}/fonts/qwitcher-grypen.css`, ())
   // obsidian: upstream also preloaded Braintree's PayPal scripts here; removed with the connector.
 }
 
