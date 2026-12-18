@@ -149,7 +149,6 @@ let make = (
             </RenderIf>}>
             <PaymentManagementLazy />
           </React.Suspense>
-        | PaymentMethodCollectElement
         | NONE => React.null
         }}
       </div>

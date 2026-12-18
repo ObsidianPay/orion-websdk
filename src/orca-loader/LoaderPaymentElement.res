@@ -172,16 +172,9 @@ let make = (
             )
             switch elem->Nullable.toOption {
             | Some(ele) =>
-              switch iframeId {
-              | "payout-link" | "payment-method-collect" =>
-                ele
-                ->Window.style
-                ->Window.setHeight("100vh")
-              | _ =>
-                ele
-                ->Window.style
-                ->Window.setHeight(`${iframeHeightRef.contents->Float.toString}px`)
-              }
+              ele
+              ->Window.style
+              ->Window.setHeight(`${iframeHeightRef.contents->Float.toString}px`)
             | None => ()
             }
           }

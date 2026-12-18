@@ -1247,10 +1247,10 @@ let getWalletPaymentMethod = (wallets, paymentType: CardThemeType.mode) => {
 
 let expressCheckoutComponents = ["googlePay", "payPal", "applePay", "klarna", "expressCheckout"]
 
-let spmComponents = ["paymentMethodCollect"]->Array.concat(expressCheckoutComponents)
+let spmComponents = expressCheckoutComponents
 
 let componentsForPaymentElementCreate =
-  ["payment", "paymentMethodCollect", "paymentMethodsManagement"]->Array.concat(
+  ["payment", "paymentMethodsManagement"]->Array.concat(
     expressCheckoutComponents,
   )
 

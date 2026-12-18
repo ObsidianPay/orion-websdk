@@ -38,8 +38,7 @@ let make = (
     | Card
     | CardCVCElement
     | CardExpiryElement
-    | CardNumberElement
-    | PaymentMethodCollectElement =>
+    | CardNumberElement =>
       setEleClassName(_ => val)
     | _ => ()
     }

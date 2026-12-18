@@ -229,7 +229,6 @@ let make = (
       | "cardNumber"
       | "cardExpiry"
       | "cardCvc"
-      | "paymentMethodCollect"
       | "googlePay"
       | "payPal"
       | "applePay"
